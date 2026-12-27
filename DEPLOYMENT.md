@@ -122,42 +122,26 @@ npx vercel deploy --prod
 - `supabase-config.js` 和 `manifest.json` 也采用 network-first；修改配置后联网刷新会生效，离线才回退缓存。
 - 改了其它静态资源或希望强制清理旧缓存时，把 `sw.js` 顶部的 `CACHE_NAME` 从 `ai-quiz-shell-v1` 改成 `ai-quiz-shell-v2`（以后顺延），重新部署即可。
 
-## 6. 生成安卓 APK 的简要步骤（现在不需要打包）
+## 6. 安卓 APK（已生成，PWABuilder 方案 A）
 
-### 方案 A：PWABuilder（最简单）
+- **APK**：`https://tim-duvet.github.io/ai-quiz-platform/downloads/ai-quiz-platform-v1.0.0.apk`
+- **AAB**：`https://tim-duvet.github.io/ai-quiz-platform/downloads/ai-quiz-platform-v1.0.0.aab`
+- **包名**：`io.github.tim_duvet.twa`
+- **版本**：versionName `1.0.0.0` / versionCode `1`
+- **SDK**：minSdk 24 / targetSdk 36
+- **APK SHA-256**：`1a6fc7953ca1497eb267997ce15890d192a4915850002d54231fb9181a3a5647`
+- **AAB SHA-256**：`daad28ad70b65ead7a925226049ec675f99199088b3f3b22655cf47f4d5fabe5`
+- **TWA Host**：`tim-duvet.github.io`，Start URL：`/ai-quiz-platform/index.html`
+- **签名**：PWABuilder 新建 Android keystore；签名证书 SHA-256  
+  `02:50:E4:BA:48:27:6D:F5:E3:18:95:C1:8E:B8:87:2A:40:1D:22:68:01:D4:44:70:10:12:ED:1B:CE:98:68:9A`
+- **签名方案**：APK signatures v1 / v2 / v3 均通过，证书 subject 为 `CN=AI Quiz Admin, OU=Engineering, O=AI Quiz, C=CN`
+- **Digital Asset Links**：已部署到域名根路径  
+  `https://tim-duvet.github.io/.well-known/assetlinks.json`，返回 `application/json`，无重定向，指纹与 APK 证书一致。
+- **签名密钥备份（本地、保密）**：`work/ai_quiz/android_build/signing.keystore` 和 `work/ai_quiz/android_build/signing-key-info.txt`。**不要上传到公开仓库**；更新版本必须继续使用同一个 keystore。
 
-1. 先部署 HTTPS 站点并验证 PWA 可安装。
-2. 打开 pwabuilder.com，输入站点 URL，选择 Android。
-3. 设置包名（如 `com.example.aiquiz`）、应用名、图标，生成 Android 项目 / APK / AAB，并安全保存签名信息。
+安装：在安卓手机浏览器打开 APK 链接下载，允许“安装未知应用”后安装。首次打开会通过 Chrome 的 Trusted Web Activity 加载已部署 PWA；如果手机上只有不支持的浏览器，会按设置回退到 Custom Tab。上架 Google Play 可使用已签名的 AAB（还需要 Google Play 开发者账号）。
 
-### 方案 B：Bubblewrap（TWA）
-
-```text
-npm install -g @bubblewrap/cli
-bubblewrap init --manifest https://你的站点/manifest.json
-bubblewrap build
-```
-
-### 关键：Digital Asset Links
-
-用 TWA 打包时，在 `https://你的站点/.well-known/assetlinks.json` 部署：
-
-```json
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.example.aiquiz",
-      "sha256_cert_fingerprints": ["把签名证书的 SHA-256 指纹放这里"]
-    }
-  }
-]
-```
-
-否则 Android 可能用带浏览器地址栏的 Custom Tab 打开。`.well-known` 文件没有被预缓存是正常的，它只在安装/验证时联网读取。
-
-打包后的 APK 可以直接侧载安装；上架 Google Play 需要开发者账号并使用签名 AAB。PWA 本身已经支持离线打开，TWA 只是把 PWA 包装成安装包。
+后续更新：在 PWABuilder 重新打包时选 Android → Google Play → Signing key 选 `Use mine`，上传 `signing.keystore` 并填写 `signing-key-info.txt` 中的 alias/密码；同时提高 versionCode。
 
 ## 7. 跨端使用路径
 
