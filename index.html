@@ -14,12 +14,12 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" id="appManifestLink" href="./manifest.json">
   <script>
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = './manifest.json';
-      document.head.appendChild(manifestLink);
+    // 静态 link 让 PWABuilder 等静态扫描器能读取到 manifest；
+    // file:// 下移除它，避免浏览器因无法加载 manifest 而报 CORS 错误。
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+      document.getElementById('appManifestLink')?.remove();
     }
   </script>
   <style>
