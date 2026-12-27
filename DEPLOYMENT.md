@@ -6,7 +6,10 @@
 - **公开 key**：已写入 `supabase-config.js`（Publishable key，不是 service_role）
 - `public.user_data` 表、3 条 RLS 策略和 `updated_at` 触发器已创建并核对。
 - Auth：Email 登录已启用、允许新用户注册、**Confirm email 已关闭**。
-- URL Configuration：Site URL 暂为 `http://localhost:5173`；Redirect URLs 已加 `http://localhost:5173/**` 与 `http://127.0.0.1:5173/**`。**正式部署后，请把 Site URL 和 Redirect URLs 换成部署域名。**
+- **正式访问地址**：`https://tim-duvet.github.io/ai-quiz-platform/`
+- **托管**：GitHub Pages（main 分支 / root，HTTPS），源码仓库 `https://github.com/Tim-Duvet/ai-quiz-platform`
+- URL Configuration：Site URL 为 `https://tim-duvet.github.io/ai-quiz-platform/`；Redirect URLs 已加 `https://tim-duvet.github.io/ai-quiz-platform/**`，并保留本地开发用的两个 localhost 地址。
+- 备用 Vercel 部署：`https://ai-quiz-platform-blush-kappa.vercel.app/`（部署成功，但当前网络 DNS 无法解析 `*.vercel.app`，不建议作为主地址）。
 
 ## 1. 交付文件
 
